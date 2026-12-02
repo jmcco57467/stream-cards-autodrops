@@ -40,7 +40,6 @@
   function tag(tile) {
     const pr = tile.querySelector('.pgpr:not(.lvcr)');
     if (!pr) return;
-    if (pr.parentElement && !pr.parentElement.classList.contains('schy-c')) pr.parentElement.classList.add('schy-c');
     const c = cost.get(tile.getAttribute('data-k'));
     const old = pr.querySelector('.schy');
     const want = c ? String(c.n) + '|' + ((c.item && (c.item.img || c.item.emoji)) || '') : '';
@@ -70,15 +69,11 @@
 
   const css = document.createElement('style');
   css.textContent =
-    // the text sizes itself to the card's width (cqi = 1% of the card), so both prices fit even
-    // three cards to a row on a phone
-    '.schy-c{container-type:inline-size}' +
-    '.pg .pgpr.schy-on{white-space:nowrap;gap:.3em;padding:.42em .55em;min-width:0;max-width:calc(100% - 4px);box-sizing:border-box;font-size:clamp(8px,8.6cqi,14px)}' +
-    '.pg.big .pgpr.schy-on{font-size:clamp(9px,8.6cqi,17px)}' +
-    '.pg .pgpr.schy-on .shc{width:1.2em;height:1.2em;flex:none}' +
-    '.pgpr .schy{display:inline-flex;align-items:center;gap:.2em;color:#ffd36b}' +
-    '.pgpr .schy>i{font:700 .7em/1 var(--ui,system-ui);font-style:normal;color:rgba(255,255,255,.55);margin:0 .12em;text-transform:uppercase;letter-spacing:.04em}' +
-    '.pgpr .schy .lvit{width:1.2em;height:1.2em;object-fit:contain;flex:none}' +
+    '.pgpr.schy-on{white-space:nowrap;gap:4px;padding-left:6px;padding-right:6px;font-size:clamp(11px,3.3vw,14px)}' +
+    '.pg.big .pgpr.schy-on{font-size:clamp(13px,4vw,16px)}' +
+    '.pgpr .schy{display:inline-flex;align-items:center;gap:3px;color:#ffd36b}' +
+    '.pgpr .schy>i{font:700 .72em/1 var(--ui,system-ui);font-style:normal;color:rgba(255,255,255,.55);margin:0 1px 0 2px;text-transform:uppercase;letter-spacing:.04em}' +
+    '.pgpr .schy .lvit{width:1.3em;height:1.3em;object-fit:contain;flex:none}' +
     '.pgpr .schy .lvit.em{width:auto;height:auto;font-size:1.05em}';
 
   function start() {
