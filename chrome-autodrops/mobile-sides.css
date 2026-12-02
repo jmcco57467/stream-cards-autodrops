@@ -1,0 +1,26 @@
+/* Phone layout: let a swipe on the empty strip at each side of the screen scroll the page too.
+   The shop, Wallet and Games pages scroll inside a box that stops 16px short of the screen
+   edges, so swipes there did nothing. This stretches each box out to the edges and adds the
+   same space back inside, so everything stays where it was. (The Home feed already works
+   this way.) PC layout is left alone. */
+body:not(.dk) #shscr,
+body:not(.dk) #gamesv {
+  margin-left: -16px !important;
+  margin-right: -16px !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+body:not(.dk) #grid {
+  margin-left: -16px !important;
+  margin-right: -16px !important;
+  padding-left: 17px !important;
+  padding-right: 17px !important;
+}
+
+/* Phone layout: the bottom bar (Home, My Wallet, Social, Games, Settings) stays the site's
+   own black, with smooth rounded top corners; the page's background (your custom one)
+   shows around it. The site's later rule squares the corners off. */
+body:not(.dk) .tabs {
+  border-radius: 24px 24px 0 0 !important;
+  transition: none !important;
+}

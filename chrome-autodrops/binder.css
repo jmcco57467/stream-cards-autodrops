@@ -1,0 +1,110 @@
+/* Binder redesign (My Wallet > Binders).
+   The card picker no longer covers the binder: on PC it is a panel beside the binder, on a
+   phone it is a sheet under it (drag its handle to make it taller or shorter). Both scroll up
+   and down (no sideways-only row any more), and the two view buttons now pick small or big
+   cards. The binder page keeps a sensible card size on wide screens. binder.js adds the
+   handle and the button names. */
+
+/* ---- picker: always a grid that scrolls up and down ---- */
+#binderv .bndock .bndg,
+#binderv .bndock.slide .bndg {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(var(--scb-w, 76px), 1fr));
+  gap: 10px;
+  align-content: start;
+  align-items: start;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  touch-action: pan-y !important;
+  padding: 4px 12px 18px !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(160, 150, 255, .35) transparent;
+}
+#binderv .bndock .bndg::-webkit-scrollbar { display: block; width: 8px; }
+#binderv .bndock .bndg::-webkit-scrollbar-thumb { background: rgba(160, 150, 255, .35); border-radius: 8px; }
+#binderv .bndock.slide { --scb-w: 108px; }
+/* Cards keep their 2:3 shape (a grid row won't size itself from aspect-ratio here). */
+#binderv .bndock .bndg > .pk,
+#binderv .bndock.slide .bndg > .pk {
+  width: auto !important;
+  height: 0 !important;
+  max-height: none !important;
+  padding: 0 0 150% !important;
+  aspect-ratio: auto !important;
+  flex: none;
+}
+#binderv .bndg > .pk:hover { border-color: rgba(255, 255, 255, .6); }
+#binderv .bndh { padding: 10px 12px 8px; gap: 8px; }
+#binderv .bndh b { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#binderv .bndv { margin: 0; }
+.scb-grab { display: none; }
+
+/* ---- phone: the picker sits under the binder, both scroll on their own ---- */
+body:not(.dk) #binderv .bndock,
+body:not(.dk) #binderv .bndock.slide {
+  position: relative;
+  left: auto; right: auto; bottom: auto;
+  flex: none;
+  height: var(--scb-h, 48%) !important;
+  min-height: 150px;
+  margin: 0 -16px -6px;
+  border-bottom: 0;
+}
+body:not(.dk) #binderv .bndock .bndh { padding-top: 2px; }
+body:not(.dk) .scb-grab {
+  display: grid; place-items: center; flex: none; height: 18px;
+  cursor: ns-resize; touch-action: none;
+}
+body:not(.dk) .scb-grab i {
+  width: 44px; height: 5px; border-radius: 99px; background: rgba(200, 210, 255, .35);
+}
+body:not(.dk) .scb-grab:hover i, body:not(.dk) .scb-grab.on i { background: rgba(200, 210, 255, .7); }
+/* While adding cards, show the binder 3 to a row so you can see the pockets above the sheet. */
+body:not(.dk) #binderv:has(> #bndock:not([hidden])) .bnpage {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  padding: 10px 8px !important;
+}
+body:not(.dk) #binderv:has(> #bndock:not([hidden])) .bnpage > .pk {
+  width: auto !important; justify-self: stretch !important;
+}
+
+/* ---- PC: binder on the left, picker panel on the right ---- */
+body.dk #binderv .bnpagew { margin: 0; padding: 2px 4px 18px; }
+body.dk #binderv .bnpage {
+  margin: 0 auto;
+  box-sizing: border-box;
+  border-radius: 18px;
+  border: 1px solid rgba(160, 150, 255, .18);
+}
+body.dk #binderv .bnpage.c3 { max-width: 680px; }
+body.dk #binderv .bnpage.c2 { max-width: 500px; }
+body.dk #binderv .bnpage.c1 { max-width: 360px; }
+body.dk #binderv .bnpage.c1 > .pk { width: 100%; }
+
+body.dk #binderv:has(> #bndock:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 38%, 480px);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 8px;
+}
+body.dk #binderv:has(> #bndock:not([hidden])) > .bnbar { grid-column: 1; grid-row: 1; }
+body.dk #binderv:has(> #bndock:not([hidden])) > .bnfind { grid-column: 2; grid-row: 1; }
+body.dk #binderv:has(> #bndock:not([hidden])) > .bnhint { grid-column: 1; grid-row: 2; }
+body.dk #binderv:has(> #bndock:not([hidden])) > .bnpagew { grid-column: 1; grid-row: 3; }
+body.dk #binderv > .bndock {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  position: relative;
+  left: auto; right: auto; bottom: auto;
+  height: auto !important;
+  min-height: 0;
+  border-radius: 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  animation: scb-in .25s cubic-bezier(.3, .9, .3, 1);
+}
+body.dk #binderv .bndock { --scb-w: 92px; }
+body.dk #binderv .bndock.slide { --scb-w: 132px; }
+@keyframes scb-in { from { opacity: 0; transform: translateX(24px); } }

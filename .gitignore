@@ -1,0 +1,19 @@
+# Only the Autodrops extension source goes public. Everything else in this folder stays on this PC.
+/*
+!/.gitignore
+!/README.md
+!/stream-cards-autodrops/
+!/chrome-autodrops/
+!/streamcards autodrops firefox/
+!/tools/
+/tools/*
+!/tools/build_autodrops.py
+!/tools/pack_crx.py
+
+# never upload signing keys or built packages
+*.pem
+*.crx
+*.zip
+*.xpi
+*.rar
+.release/

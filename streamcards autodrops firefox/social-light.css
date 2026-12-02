@@ -1,0 +1,40 @@
+/* Lighter drawing on every tab (found with a Firefox scroll test of the saved site).
+   The new look gives every dark box on the site (cards, panels, rows: hundreds of them) a "glass"
+   frame made of three shadows, one of them a big soft drop shadow. Redrawing those while scrolling
+   is what made Social (and other tabs) stutter, worst in Firefox. The frame is now drawn with an
+   outline, which looks the same but costs almost nothing; only the faint soft drop shadow is gone. */
+html [data-np] {
+  box-shadow: none !important;
+  outline: 1px solid rgba(140, 160, 255, .13);
+  outline-offset: -1px;
+}
+
+/* Social "Live now": the same idea for the creator pictures and buttons. */
+html .nsp-av { box-shadow: none !important; outline: 2px solid #ff3b5c; }
+html .nsp-av.sm { outline: 2px solid rgba(255, 255, 255, .16); }
+html .nsp-oc { box-shadow: none !important; outline: 1px solid rgba(var(--acr), .4); outline-offset: -1px; }
+html .nsp-cards { box-shadow: none !important; outline: 1px solid rgba(var(--acr), .5); outline-offset: -1px; }
+html .nsp-live { box-shadow: none !important; }
+
+/* Off-screen "Live now" creator cards and the friends list are skipped until you scroll near them
+   (the site already does this for drops and clips). */
+.nsp-c { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+.nsp-o { content-visibility: auto; contain-intrinsic-size: auto 140px; }
+#flist > .fx { content-visibility: auto; contain-intrinsic-size: auto 64px; }
+
+/* PC (desktop layout): the "frosted glass" blur behind the Home panels, the right-hand column and the top
+   bar. Firefox redraws that blur every time a panel scrolls past an edge of the screen, which froze
+   Home for about a tenth of a second several times a second. The panels sit on the plain dark
+   background, so they look the same without it; the top bar is made a little more solid instead. */
+html body.dk .dkr-hi, html body.dk .dkr-t, html body.dk .dkr-qa button, html body.dk .dkr-pro, html body.dk .dkr-start,
+html body.dk .dkh-intro, html body.dk .dkh-dr, html body.dk .dkh-tl, html body.dk #dkrail .dkr-list,
+html body.dk #dkrail > div > section, html body.dk .nglass {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html body.dk #dktop#dktop {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: linear-gradient(180deg, rgba(10, 14, 42, .98), rgba(10, 14, 42, .93)) !important;
+}
+html.nlight body.dk #dktop#dktop { background: rgba(255, 255, 255, .97) !important; }

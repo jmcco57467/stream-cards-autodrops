@@ -1,0 +1,22 @@
+/* A shop's card window (the sheet that slides up when you tap a card). On a phone it can be taller
+   than the screen, and the site doesn't let it scroll, so its top and the close button were cut
+   off. It now scrolls when it doesn't fit (it still sits at the bottom when it does), and on
+   phones "Card info" and "Pin" share one row so it's shorter. */
+#shmod {
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  touch-action: pan-y !important;
+  padding-top: 34px; /* room for the round close button above the sheet */
+  box-sizing: border-box;
+}
+#shmod > .shsheet {
+  flex: none;
+  margin-top: auto; /* bottom of the screen when it fits, top (and scrollable) when it doesn't */
+  touch-action: pan-y;
+}
+@media (max-width: 700px) {
+  #shmod > .shsheet { grid-template-columns: 1fr 1fr; }
+  #shmod > .shsheet > * { grid-column: 1 / -1; }
+  #shmod > .shsheet > #shinfo:has(+ .scpc-pin:not([hidden])),
+  #shmod > .shsheet > #shinfo + .scpc-pin:not([hidden]) { grid-column: auto; margin-top: 0; }
+}

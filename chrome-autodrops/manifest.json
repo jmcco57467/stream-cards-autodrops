@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Stream Cards Autodrops",
+  "version": "1.2.45",
+  "description": "Keep a list of Twitch creators and send !loot to all of them with one button, with a countdown until the next drop is ready.",
+  "permissions": ["storage", "alarms", "tabs", "scripting"],
+  "host_permissions": ["https://app.pggst.com/*", "https://www.twitch.tv/*"],
+  "background": { "service_worker": "background.js" },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Stream Cards Autodrops",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://app.pggst.com/*"],
+      "js": ["site-bg.js", "text-size.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://app.pggst.com/*"],
+      "js": ["detect-creator.js", "live-status.js", "booster-view.js", "viewer-plus.js", "drops-scroll.js", "craft-pc.js", "live-dots.js", "close-tips.js", "live-only.js", "binder.js", "menu-mini.js", "perf-mode.js", "pack-chase.js"],
+      "css": ["mobile-sides.css", "binder.css", "pack-chase.css", "card-sheet.css", "social-light.css"]
+    },
+    {
+      "matches": ["https://app.pggst.com/*"],
+      "js": ["booster-back.js", "series-sort.js", "binder-sort.js", "wallet-binders.js", "fewer-fx.js", "fav-friends.js", "gift-card.js", "studio-test.js", "smooth-social.js", "hybrid-price.js"],
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://app.pggst.com/wheel/*"],
+      "js": ["wheel-obs.js"],
+      "all_frames": true
+    },
+    {
+      "matches": ["https://www.twitch.tv/popout/*"],
+      "js": ["scroll-calm.js", "twitch-socket.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.twitch.tv/popout/*"],
+      "js": ["twitch-chat.js"]
+    }
+  ]
+}

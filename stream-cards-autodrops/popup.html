@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 280px; margin: 0; padding: 14px; font: 13px/1.4 system-ui, sans-serif;
+           background: #0d1a1c; color: #e8f1f1; }
+    h1 { font-size: 14px; margin: 0 0 12px; letter-spacing: .04em; }
+    .label { font-size: 11px; color: #8aa3a5; text-transform: uppercase; letter-spacing: .06em; }
+    input { width: 100%; box-sizing: border-box; margin: 4px 0 4px; padding: 8px; border-radius: 6px;
+            border: 1px solid #2b4446; background: #132629; color: #fff; font: inherit; }
+    #hint { font-size: 11px; color: #8aa3a5; margin-bottom: 12px; min-height: 15px; }
+    #toggle { width: 100%; padding: 12px; border: 0; border-radius: 8px; font: inherit;
+              font-weight: 700; cursor: pointer; color: #fff; background: #5b6566; transition: background .15s; }
+    #toggle:hover { background: #6b7576; }
+    #toggle.on { background: #1fae5b; }
+    #toggle.on:hover { background: #25c568; }
+    #toggle:disabled { opacity: .5; cursor: default; }
+    #status { margin-top: 8px; font-size: 12px; color: #b9cccd; min-height: 17px; }
+    #status.error { color: #ff7b7b; }
+    #others { margin-top: 14px; }
+    .timer { color: #3ee8b5; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .timer.missing { color: #ff7b7b; }
+    .timer-wrap { display: inline-flex; align-items: center; gap: 4px; }
+    .edit { padding: 2px !important; background: none !important; border: 0; cursor: pointer;
+            opacity: .65; line-height: 0; }
+    .edit:hover { opacity: 1; }
+    .edit img { width: 13px; height: 13px; }
+    .edit-panel { display: block; margin: 6px 0; padding: 8px; border-radius: 6px; background: #132629;
+                  border: 1px solid #2b4446; }
+    .field { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+             font-size: 12px; color: #b9cccd; }
+    .field input { margin: 0; padding: 4px 6px; background: #0d1a1c; }
+    .field input.minutes { width: 64px; }
+    .field input.command { flex: 1; min-width: 0; }
+    .panel-buttons { display: flex; justify-content: flex-end; gap: 6px; }
+    .panel-buttons button { border: 0; border-radius: 5px; padding: 4px 10px; background: #2b4446;
+                            color: #fff; cursor: pointer; font: inherit; font-size: 12px; }
+    .panel-buttons button.save { background: #1fae5b; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 0;
+           border-top: 1px solid #1f3436; }
+    .row > span { flex: 1; min-width: 0; }
+    .live-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%;
+                background: #ff3b3b; box-shadow: 0 0 6px #ff3b3b; vertical-align: 1px; }
+    .live-dot[hidden] { display: none; }
+    #stopAll { width: 100%; margin-top: 12px; padding: 9px; border: 1px solid #7a2b33; border-radius: 8px;
+               background: #2a1316; color: #ff8e99; font: inherit; font-weight: 700; cursor: pointer; }
+    #stopAll:hover { background: #3a181d; }
+    .row button { border: 0; border-radius: 5px; padding: 4px 8px; background: #2b4446; color: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>STREAM CARDS AUTODROPS</h1>
+  <div class="label">Twitch creator</div>
+  <input id="name" placeholder="twitch username" spellcheck="false">
+  <div id="hint"></div>
+  <button id="toggle">Enable creator autodrops</button>
+  <div id="status"></div>
+  <div id="others"></div>
+  <button id="stopAll" hidden>Stop all autodrops</button>
+  <script src="live-status.js"></script>
+  <script src="popup.js"></script>
+  <script src="wheel-popup.js"></script>
+</body>
+</html>

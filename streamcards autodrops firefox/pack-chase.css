@@ -1,0 +1,35 @@
+/* Home on PC, one shop per row: the booster pack drop tile is much bigger there, but the site
+   leaves its chase card at the small size, so it looked tiny. Scale it with the tile. */
+body.dk #strhome[data-cols="1"] .htl.pktl .pkchase {
+  width: clamp(120px, 27%, 180px) !important;
+  right: 24px !important;
+  bottom: 22px !important;
+  padding: 5px !important;
+  border-radius: 12px !important;
+}
+body.dk #strhome[data-cols="1"] .htl.pktl .pkchase img { border-radius: 8px !important; }
+/* the site's shine on the card is sized once, for the small card: keep it covering the picture */
+body.dk #strhome[data-cols="1"] .htl.pktl .pkchase > canvas.scgl,
+body.dk #strhome[data-cols="1"] .htl.pktl .pkchase > .scsw {
+  inset: 5px auto auto 5px !important;
+  width: calc(100% - 10px) !important;
+  height: calc(100% - 10px) !important;
+  border-radius: 8px !important;
+}
+body.dk #strhome[data-cols="1"] .htl.pktl .pkchase em {
+  top: -12px !important;
+  padding: 4px 11px !important;
+  font-size: 13px !important;
+}
+body.dk #strhome[data-cols="1"] .htl.pktl .pkchase b {
+  left: 5px !important;
+  right: 5px !important;
+  bottom: 5px !important;
+  padding: 7px 0 5px !important;
+  border-radius: 0 0 8px 8px !important;
+  font-size: calc(14px * var(--scts, 1)) !important;
+}
+
+/* The chase card is already on the pack tile, so its copy in the row beside it is left out
+   (pack-chase.js finds it). It still shows in the creator's shop. */
+#strhome .hrow > .htl.scl-chasedup { display: none !important; }

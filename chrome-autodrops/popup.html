@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 280px; margin: 0; padding: 14px; font: 13px/1.4 system-ui, sans-serif;
+           background: #0d1a1c; color: #e8f1f1; }
+    h1 { font-size: 14px; margin: 0 0 12px; letter-spacing: .04em; }
+    .label { font-size: 11px; color: #8aa3a5; text-transform: uppercase; letter-spacing: .06em; }
+    #cooldown { display: flex; align-items: center; justify-content: center; gap: 6px;
+                padding: 10px; margin-bottom: 12px; border-radius: 8px; background: #132629;
+                font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    #cooldown.ready { color: #3ee8b5; }
+    #cooldown .small { font-size: 12px; font-weight: 400; color: #8aa3a5; }
+    .edit { padding: 2px; background: none; border: 0; cursor: pointer; opacity: .65; line-height: 0; }
+    .edit:hover { opacity: 1; }
+    .edit img { width: 14px; height: 14px; }
+    input { box-sizing: border-box; padding: 8px; border-radius: 6px; border: 1px solid #2b4446;
+            background: #132629; color: #fff; font: inherit; }
+    #settings { margin: -4px 0 12px; padding: 10px; border-radius: 8px; background: #132629;
+                border: 1px solid #2b4446; }
+    #settings .label { margin: 8px 0 4px; }
+    .field { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+             font-size: 12px; color: #b9cccd; }
+    .field span { flex: 0 0 auto; max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+    .field input { padding: 4px 6px; background: #0d1a1c; }
+    .field input.minutes { width: 64px; }
+    .field input.command { flex: 1; min-width: 0; }
+    .panel-buttons { display: flex; justify-content: flex-end; gap: 6px; margin-top: 4px; }
+    .panel-buttons button { border: 0; border-radius: 5px; padding: 4px 10px; background: #2b4446;
+                            color: #fff; cursor: pointer; font: inherit; font-size: 12px; }
+    .panel-buttons button.save { background: #1fae5b; }
+    .row .cmd { font-size: 11px; color: #8aa3a5; margin-left: 4px; }
+    .live-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%;
+                background: #ff3b3b; box-shadow: 0 0 6px #ff3b3b; vertical-align: 1px; }
+    .live-dot[hidden] { display: none; }
+    .add { display: flex; gap: 6px; margin: 4px 0; }
+    .add input { flex: 1; min-width: 0; }
+    .add button, .row button { border: 0; border-radius: 6px; padding: 0 10px; background: #2b4446;
+                               color: #fff; cursor: pointer; font: inherit; }
+    .add button:hover, .row button:hover { background: #3a5759; }
+    #hint { font-size: 11px; color: #8aa3a5; margin-bottom: 10px; min-height: 15px; }
+    #list { margin-bottom: 12px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 0;
+           border-top: 1px solid #1f3436; }
+    .row .err { display: block; font-size: 11px; color: #ff7b7b; }
+    .row button { padding: 4px 8px; font-size: 12px; }
+    .empty { color: #8aa3a5; font-size: 12px; padding: 6px 0; }
+    #send { width: 100%; padding: 12px; border: 0; border-radius: 8px; font: inherit; font-weight: 700;
+            cursor: pointer; color: #fff; background: #5b6566; }
+    #send.ready { background: #1fae5b; }
+    #send.ready:hover { background: #25c568; }
+    #send:disabled { cursor: default; opacity: .6; }
+  </style>
+</head>
+<body>
+  <h1>STREAM CARDS AUTODROPS</h1>
+  <div id="cooldown"></div>
+  <div id="settings" hidden></div>
+
+  <div class="label">Add a Twitch creator</div>
+  <div class="add">
+    <input id="name" placeholder="twitch username" spellcheck="false">
+    <button id="add">Add</button>
+  </div>
+  <div id="hint"></div>
+
+  <div class="label">Creators</div>
+  <div id="list"></div>
+
+  <button id="send">Send !loot to all</button>
+  <script src="live-status.js"></script>
+  <script src="popup.js"></script>
+  <script src="wheel-popup.js"></script>
+</body>
+</html>
