@@ -71,9 +71,10 @@
   const css = document.createElement('style');
   css.textContent =
     // the text sizes itself to the card's width (cqi = 1% of the card), so both prices fit even
-    // three cards to a row on a phone
+    // three cards to a row on a phone; the label is as wide as its text (Firefox made it a little
+    // narrower, so the last digits stuck out past its border)
     '.schy-c{container-type:inline-size}' +
-    '.pg .pgpr.schy-on{white-space:nowrap;gap:.3em;padding:.42em .55em;min-width:0;max-width:calc(100% - 4px);box-sizing:border-box;font-size:clamp(8px,8.6cqi,14px)}' +
+    '.pg .pgpr.schy-on{white-space:nowrap;gap:.3em;padding:.42em .7em;min-width:0;width:max-content;max-width:calc(100% - 4px);box-sizing:border-box;font-size:clamp(8px,8.6cqi,14px)}' +
     '.pg.big .pgpr.schy-on{font-size:clamp(9px,8.6cqi,17px)}' +
     '.pg .pgpr.schy-on .shc{width:1.2em;height:1.2em;flex:none}' +
     '.pgpr .schy{display:inline-flex;align-items:center;gap:.2em;color:#ffd36b}' +
