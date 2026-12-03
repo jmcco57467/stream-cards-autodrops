@@ -60,11 +60,13 @@
     const d = opts.dim / 100;
     const shade = d ? `linear-gradient(rgba(0,0,0,${d}), rgba(0,0,0,${d})), ` : '';
     bgStyle.textContent = `
-      html { min-height: 100%; background: ${shade}${layer} !important; background-color: #05080a !important; }
-      html body, html body.dk { background: transparent !important; }
+      /* (:root:root so these beat the site's own "html, body { background: … !important }", which
+         loads after this and would otherwise win, leaving the page black) */
+      :root:root { min-height: 100%; background: ${shade}${layer} !important; background-color: #05080a !important; }
+      :root:root body, :root:root body.dk { background: transparent !important; }
       #sky { display: none !important; }
       /* the site's newer (December) look paints its own sky on two full-screen layers behind the page */
-      html.neon body::before, html.neon body::after { display: none !important; }
+      :root:root.neon body::before, :root:root.neon body::after { display: none !important; }
     `;
     if (!bgStyle.isConnected) document.documentElement.append(bgStyle);
   }
