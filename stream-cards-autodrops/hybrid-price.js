@@ -2,8 +2,17 @@
 // the coin price the site already shows, plus "or" and the item cost (the same icon and number a
 // craft-only card shows). The costs come from the site's own catalog (window.SCL.cat).
 (() => {
-  if (window.__scHyb) return;
-  window.__scHyb = 1;
+  // When the extension updates, the copy of this script from the old version keeps running in pages
+  // that were already open (the site never reloads itself). A newer copy takes over from an older one:
+  // it removes the old styles, and the old copy leaves alone the prices the new one has made.
+  const VER = 3;
+  if ((+window.__scHyb || 0) >= VER) return;
+  window.__scHyb = VER;
+  const dropOld = () => {
+    for (const s of document.querySelectorAll('style')) {
+      if (s.dataset.schy !== String(VER) && s.textContent.includes('.pgpr .schy')) s.remove();
+    }
+  };
 
   let catRef = null, studioRef = null;
   const cost = new Map(); // card key ("c123") -> { n, item }
@@ -44,9 +53,9 @@
     const c = cost.get(tile.getAttribute('data-k'));
     const old = pr.querySelector(':scope > .schy');
     const want = c ? String(c.n) + '|' + ((c.item && (c.item.img || c.item.emoji)) || '') : '';
-    if (old && old.dataset.v === want) return;
-    if (old) old.remove();
     let line1 = pr.querySelector(':scope > .schy-a');
+    if (old && old.dataset.v === want && (line1 || !c)) return;
+    if (old) old.remove();
     if (!c) { // no crafting price (any more): put the coin price back as the site made it
       if (line1) { while (line1.firstChild) pr.insertBefore(line1.firstChild, line1); line1.remove(); }
       pr.classList.remove('schy-on');
@@ -90,7 +99,9 @@
     '.pgpr .schy .lvit{width:1em;height:1em;object-fit:contain;flex:none}' +
     '.pgpr .schy .lvit.em{width:auto;height:auto;font-size:1.05em}';
 
+  css.dataset.schy = String(VER);
   function start() {
+    dropOld();
     (document.head || document.documentElement).append(css);
     new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
     setInterval(() => { if (refresh()) later(); }, 2000);
