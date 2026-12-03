@@ -42,11 +42,18 @@
     if (!pr) return;
     if (pr.parentElement && !pr.parentElement.classList.contains('schy-c')) pr.parentElement.classList.add('schy-c');
     const c = cost.get(tile.getAttribute('data-k'));
-    const old = pr.querySelector('.schy');
+    const old = pr.querySelector(':scope > .schy');
     const want = c ? String(c.n) + '|' + ((c.item && (c.item.img || c.item.emoji)) || '') : '';
     if (old && old.dataset.v === want) return;
     if (old) old.remove();
-    if (!c) return;
+    let line1 = pr.querySelector(':scope > .schy-a');
+    if (!c) { // no crafting price (any more): put the coin price back as the site made it
+      if (line1) { while (line1.firstChild) pr.insertBefore(line1.firstChild, line1); line1.remove(); }
+      pr.classList.remove('schy-on');
+      return;
+    }
+    // line 1: the coin price as the site made it; line 2: "or" and the crafting price
+    if (!line1) { line1 = document.createElement('span'); line1.className = 'schy-a'; while (pr.firstChild) line1.append(pr.firstChild); pr.append(line1); }
     const t = document.createElement('span');
     t.className = 'schy';
     t.dataset.v = want;
@@ -70,16 +77,17 @@
 
   const css = document.createElement('style');
   css.textContent =
-    // the text sizes itself to the card's width (cqi = 1% of the card), so both prices fit even
-    // three cards to a row on a phone; the label is as wide as its text (Firefox made it a little
-    // narrower, so the last digits stuck out past its border)
+    // The price box is the same size as the site's other price boxes (like the grind-only ones), with
+    // the coin price on the first line and "or" plus the crafting price on the second. The text sizes
+    // itself to the card's width (cqi = 1% of the card) so it always fits, three cards to a row on a phone.
     '.schy-c{container-type:inline-size}' +
-    '.pg .pgpr.schy-on{white-space:nowrap;gap:.3em;padding:.42em .7em;min-width:0;width:max-content;max-width:calc(100% - 4px);box-sizing:border-box;font-size:clamp(8px,8.6cqi,14px)}' +
-    '.pg.big .pgpr.schy-on{font-size:clamp(9px,8.6cqi,17px)}' +
-    '.pg .pgpr.schy-on .shc{width:1.2em;height:1.2em;flex:none}' +
-    '.pgpr .schy{display:inline-flex;align-items:center;gap:.2em;color:#ffd36b}' +
-    '.pgpr .schy>i{font:700 .7em/1 var(--ui,system-ui);font-style:normal;color:rgba(255,255,255,.55);margin:0 .12em;text-transform:uppercase;letter-spacing:.04em}' +
-    '.pgpr .schy .lvit{width:1.2em;height:1.2em;object-fit:contain;flex:none}' +
+    '.pg .pgpr.schy-on{flex-direction:column;justify-content:center;gap:0;padding:2px 8px;min-height:32px;box-sizing:border-box;white-space:nowrap;width:max-content;max-width:calc(100% - 4px);font-size:clamp(10px,10.5cqi,12px);line-height:1.05}' +
+    '.pg.big .pgpr.schy-on{min-height:38px;font-size:clamp(11px,10.5cqi,14px)}' +
+    '.pgpr.schy-on>.schy-a,.pgpr.schy-on>.schy{display:flex;align-items:center;justify-content:center;gap:.3em}' +
+    '.pg .pgpr.schy-on .shc{width:1em;height:1em;flex:none}' +
+    '.pgpr .schy{color:#ffd36b}' +
+    '.pgpr .schy>i{font:700 .72em/1 var(--ui,system-ui);font-style:normal;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.04em}' +
+    '.pgpr .schy .lvit{width:1em;height:1em;object-fit:contain;flex:none}' +
     '.pgpr .schy .lvit.em{width:auto;height:auto;font-size:1.05em}';
 
   function start() {
