@@ -7,6 +7,8 @@
 // the card to go back to its shop (the site opens the shop with that card showing).
 // Secret squash: "tap to enable secret squash" at the bottom of Squash's profile adds a squash
 // under the pinned cards that plays a sound when tapped (localStorage "scl_sqsh").
+// On phones the same favorites, pinned cards and squash sit on Home, between the banner and the
+// Discover / Favorites tabs (each list scrolls sideways).
 // Saved on this device (localStorage "scl_favfr" and "scl_pincards"). Runs in the page (MAIN
 // world) to use the site's own profile opener (scOpenProfile).
 (() => {
@@ -104,8 +106,8 @@
     #scff .scsq-b { width: min(96px, 12vh); height: min(96px, 12vh); padding: 0; border: 0; background: none; cursor: pointer; }
     #scff .scsq-b img, #scff .scsq-b svg { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.45)); }
     /* squished flat from the top, held a moment, then springs back up */
-    #scff .scsq-b img { transform-origin: 50% 100%; }
-    #scff .scsq-b.pop img { animation: scsq-pop .75s ease-out !important; }
+    :is(#scff, #scfm) .scsq-b img { transform-origin: 50% 100%; }
+    :is(#scff, #scfm) .scsq-b.pop img { animation: scsq-pop .75s ease-out !important; }
     @keyframes scsq-pop {
       0% { transform: scale(1, 1); }
       12% { transform: scale(1.45, .42); }
@@ -113,6 +115,42 @@
       62% { transform: scale(.88, 1.16); }
       78% { transform: scale(1.06, .94); }
       100% { transform: scale(1, 1); } }
+    /* phones: on Home, between the banner and the Discover / Favorites tabs */
+    #scfm { display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 10px; border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.035); box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+      color: #f2f6f5; font-family: var(--ui, Inter, system-ui, sans-serif); }
+    #scfm .scff-h { display: flex; align-items: center; gap: 8px; padding: 0 2px; }
+    #scfm .scff-h b { font: 600 12px/1 Rajdhani, "Segoe UI", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: rgb(147,163,159); }
+    #scfm .scff-h svg { width: 14px; height: 14px; fill: #ffc83a; }
+    #scfm .scfm-pin .scff-h svg { fill: #7fe3ff; }
+    #scfm .scff-h span { margin-left: auto; font: 700 11px/1 system-ui, sans-serif; color: rgb(127,147,141); }
+    #scfm .scff-e { margin: 0; padding: 0 2px; font-size: 12.5px; line-height: 1.45; color: rgb(147,163,159); }
+    #scfm .scfm-pin { padding-top: 10px; border-top: 1px solid rgba(255,255,255,.07); }
+    #scfm .scfm-fv, #scfm .scfm-pin { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+    #scfm .scfm-row { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+      margin: 0 -12px; padding: 4px 12px 4px; }
+    #scfm .scfm-row::-webkit-scrollbar { display: none; }
+    #scfm .scfm-f { flex: none; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
+    #scfm .scfm-a { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; background: #1c2630;
+      display: grid; place-items: center; font: 800 19px/1 system-ui, sans-serif; color: #9fb3ac; }
+    #scfm .scfm-a img { width: 100%; height: 100%; object-fit: cover; }
+    #scfm .scfm-f.live .scfm-a { box-shadow: 0 0 0 2px #0a1014, 0 0 0 4px #ff3b3b; }
+    #scfm .scfm-f b { max-width: 100%; font-weight: 700; font-size: 12px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #scfm .scfm-s { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05);
+      color: #dfe9e6; font: 700 10.5px/1.2 system-ui, sans-serif; cursor: pointer; }
+    #scfm .scfm-c { position: relative; flex: none; height: 124px; aspect-ratio: 2/3; border-radius: 10px; overflow: hidden; cursor: pointer;
+      background: #0a1020; border: 1px solid color-mix(in srgb, var(--g, #7fe3ff) 65%, transparent);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--g, #7fe3ff) 40%, transparent); }
+    #scfm .scfm-c img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #scfm .scpc-amt { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 7px; border-radius: 999px; background: rgba(6,10,14,.82); color: #fff; font: 800 11px/1 system-ui, sans-serif; white-space: nowrap; }
+    #scfm .scpc-ic { flex: none; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe38a, #e0a21b) center/cover no-repeat; }
+    #scfm .scpc-ic.pic { border-radius: 3px; background: transparent center/contain no-repeat; }
+    #scfm .scpc-x { position: absolute; right: 4px; top: 4px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(6,10,14,.7); color: #fff; font: 700 14px/1 system-ui, sans-serif; cursor: pointer; opacity: .8; }
+    #scfm .scsq { display: flex; justify-content: center; }
+    #scfm .scsq-b { width: 60px; height: 60px; padding: 0; border: 0; background: none; cursor: pointer; }
+    #scfm .scsq-b img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.45)); }
     .ch-foot.scsq-foot { position: relative; }
     .ch-foot .scsq-tog { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); padding: 4px 8px; border-radius: 8px;
       color: rgba(255,255,255,.4); font: inherit; cursor: pointer; }
@@ -141,6 +179,7 @@
   // ---------- the panel ----------
   let sqBox = null;
   function paintSquash() {
+    paintMob();
     if (!sqBox) return;
     if (sqBox.hidden !== !sqOn) sqBox.hidden = !sqOn;
     if (sqOn && !sqBox.firstChild) {
@@ -187,6 +226,7 @@
   let panel = null, favBox = null, pinBox = null, painted = '', pinPainted = '';
   function paint() {
     if (!panel) return;
+    paintMob();
     paintPins();
     const key = JSON.stringify(favs);
     if (key === painted) return;
@@ -205,6 +245,7 @@
 
   const ARROW = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   function paintPins() {
+    paintMob();
     if (!pinBox) return;
     if (pins.length) pi = ((pi % pins.length) + pins.length) % pins.length;
     const key = JSON.stringify(pins) + pi;
@@ -227,6 +268,46 @@
     if (/^#[0-9a-f]{3,8}$/i.test(p.g || '')) card.style.setProperty('--g', p.g);
     const ic = pinBox.querySelector('.scpc-ic');
     if (ic && okImg(p.ic)) { ic.classList.add('pic'); ic.style.backgroundImage = `url(${JSON.stringify(p.ic)})`; }
+  }
+
+  // ---------- phones: the same things on Home ----------
+  let mob = null, mobPainted = '';
+  function paintMob() {
+    if (!mob) return;
+    const key = JSON.stringify(favs) + JSON.stringify(pins) + sqOn;
+    if (key === mobPainted) return;
+    mobPainted = key;
+    const fv = favs.map((f) => {
+      const av = okImg(f.av) ? `<img alt="" src="${esc(f.av)}">` : esc((f.name || f.w).charAt(0).toUpperCase());
+      return `<div class="scfm-f${f.live ? ' live' : ''}" role="button" tabindex="0" data-scff="${esc(f.w)}" title="Open ${esc(f.name || f.w)}'s profile">` +
+        `<span class="scfm-a">${av}</span><b>${esc(f.name || f.w)}</b>` +
+        (f.cre ? `<button type="button" class="scfm-s" data-scff-shop="${esc(f.w)}" title="Open ${esc(f.name || f.w)}'s shop">Shop</button>` : '') + '</div>';
+    }).join('');
+    const pc = pins.map((p) => `<div class="scfm-c" role="button" tabindex="0" data-scpc-open="${esc(p.k)}" title="Open this card's shop">` +
+      (okImg(p.img) ? `<img alt="" src="${esc(p.img)}">` : '') +
+      (p.amt ? `<span class="scpc-amt"><i class="scpc-ic"></i>${esc(p.amt)}</span>` : '') +
+      `<button type="button" class="scpc-x" data-scpc-un="${esc(p.k)}" title="Unpin">&times;</button></div>`).join('');
+    mob.innerHTML =
+      `<div class="scfm-fv"><div class="scff-h">${STAR}<b>Favorites</b><span>${favs.length || ''}</span></div>` +
+        (favs.length ? `<div class="scfm-row">${fv}</div>` : `<p class="scff-e">Tap <b>Favorite</b> on someone's profile to keep them here.</p>`) + '</div>' +
+      `<div class="scfm-pin"><div class="scff-h">${PIN}<b>Pinned cards</b><span>${pins.length || ''}</span></div>` +
+        (pins.length ? `<div class="scfm-row">${pc}</div>` : `<p class="scff-e">Open a card in a shop and tap <b>Pin</b> to keep it here.</p>`) + '</div>' +
+      (sqOn ? `<div class="scsq"><button type="button" class="scsq-b" data-scsq title="Squash!"><img alt="Squash" src="${SQ_IMG}"></button></div>` : '');
+    const cards = mob.querySelectorAll('.scfm-c');
+    pins.forEach((p, i) => {
+      const c = cards[i];
+      if (!c) return;
+      if (/^#[0-9a-f]{3,8}$/i.test(p.g || '')) c.style.setProperty('--g', p.g);
+      const ic = c.querySelector('.scpc-ic');
+      if (ic && okImg(p.ic)) { ic.classList.add('pic'); ic.style.backgroundImage = `url(${JSON.stringify(p.ic)})`; }
+    });
+  }
+  // Right above Home's Discover / Favorites tabs, on phones only (PC has the side panel).
+  function placeMob() {
+    if (!mob) return;
+    const sh = document.getElementById('strhome');
+    if (!sh || !sh.parentElement || document.body.classList.contains('dk')) { if (mob.isConnected) mob.remove(); return; }
+    if (sh.previousElementSibling !== mob) sh.before(mob);
   }
 
   // ---------- pinning a card in a shop ----------
@@ -472,28 +553,30 @@
     else if (t.closest('.shi')) { picked = ''; setTimeout(pinMark, 0); }
     const tog = t.closest('.ch-foot .scsq-tog');
     if (tog) { e.preventDefault(); e.stopPropagation(); sqSet(!sqOn); sqMark(); paintSquash(); return; }
-    const sq = t.closest('#scff [data-scsq]');
+    const sq = t.closest('#scff [data-scsq], #scfm [data-scsq]');
     if (sq) { e.preventDefault(); e.stopPropagation(); squash(sq); return; }
     const pin = t.closest('#shmod .scpc-pin');
     if (pin) { e.preventDefault(); e.stopPropagation(); pinToggle(); return; }
     const nav = t.closest('#scff [data-scpc-nav]');
     if (nav) { e.preventDefault(); e.stopPropagation(); pi += +nav.dataset.scpcNav; paintPins(); return; }
-    const un = t.closest('#scff [data-scpc-un]');
+    // (on phones every pinned card shows, and says which one it is)
+    const un = t.closest('#scff [data-scpc-un], #scfm [data-scpc-un]');
     if (un) {
       e.preventDefault(); e.stopPropagation();
-      pins.splice(pi, 1); psave(); paintPins(); pinMark();
+      const i = un.dataset.scpcUn ? pins.findIndex((p) => p.k === un.dataset.scpcUn) : pi;
+      if (i >= 0) { pins.splice(i, 1); if (pi >= pins.length) pi = 0; psave(); paintPins(); pinMark(); }
       return;
     }
-    const card = t.closest('#scff [data-scpc-open]');
-    if (card) { e.preventDefault(); e.stopPropagation(); if (pins[pi]) openPin(pins[pi]); return; }
-    const shop = t.closest('#scff [data-scff-shop]');
+    const card = t.closest('#scff [data-scpc-open], #scfm [data-scpc-open]');
+    if (card) { e.preventDefault(); e.stopPropagation(); const p = card.dataset.scpcOpen ? pfind(card.dataset.scpcOpen) : pins[pi]; if (p) openPin(p); return; }
+    const shop = t.closest('#scff [data-scff-shop], #scfm [data-scff-shop]');
     if (shop) { e.preventDefault(); e.stopPropagation(); openProfile(shop.dataset.scffShop, true); return; }
-    const row = t.closest('#scff [data-scff]');
+    const row = t.closest('#scff [data-scff], #scfm [data-scff]');
     if (row) { e.preventDefault(); e.stopPropagation(); openProfile(row.dataset.scff, false); }
   }, true);
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const el = e.target && e.target.closest && e.target.closest('#scff [data-scff], #scff [data-scpc-open], .dkr-fr .scff-star, .ch-foot .scsq-tog');
+    const el = e.target && e.target.closest && e.target.closest('#scff [data-scff], #scff [data-scpc-open], #scfm [data-scff], #scfm [data-scpc-open], .dkr-fr .scff-star, .ch-foot .scsq-tog');
     if (el) { e.preventDefault(); e.stopPropagation(); el.click(); }
   }, true);
 
@@ -512,18 +595,22 @@
     sqBox = document.createElement('div');
     sqBox.className = 'scsq';
     panel.append(favBox, pinBox, sqBox);
+    mob = document.createElement('section');
+    mob.id = 'scfm';
+    mob.setAttribute('aria-label', 'Favorites and pinned cards');
     paintSquash();
     document.body.append(panel);
     paint();
     marks();
     sqMark();
     place();
+    placeMob();
     // Once per frame at most: new friend rows or a profile drawn.
     let queued = false;
     new MutationObserver(() => {
       if (queued || document.documentElement.classList.contains('scl-perf')) return; // (Performance mode behind the wheel)
       queued = true;
-      requestAnimationFrame(() => { queued = false; marks(); pinMark(); sqMark(); });
+      requestAnimationFrame(() => { queued = false; marks(); pinMark(); sqMark(); placeMob(); });
     }).observe(document.body, { childList: true, subtree: true });
     // The menu collapsing or opening, the window changing size, and pages with other widths.
     // (The menu slides, so place it again once the slide ends.)
@@ -540,6 +627,7 @@
     new MutationObserver(() => {
       const mini = document.body.classList.contains('scl-mini');
       if (mini !== wasMini) { wasMini = mini; track(); } else place();
+      placeMob(); // (switched between the phone and PC layouts)
     }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     document.addEventListener('transitionend', (e) => { const id = e.target && e.target.id; if (id === 'dksb' || id === 'app') place(); }, true);
     addEventListener('resize', place);
