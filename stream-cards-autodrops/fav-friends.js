@@ -115,7 +115,15 @@
       62% { transform: scale(.88, 1.16); }
       78% { transform: scale(1.06, .94); }
       100% { transform: scale(1, 1); } }
-    /* phones: on Home, between the banner and the Discover / Favorites tabs */
+    /* phones: on Home, between the banner and the Discover / Favorites tabs. Hidden, it folds up and
+       fades out over a second (the gap under it closes too). !important: the site makes every
+       transition instant when the phone asks for less motion, and this one was asked for. */
+    #scfmw { display: grid; grid-template-rows: 1fr; overflow: hidden; border-radius: 16px; transform-origin: 50% 0;
+      transition: grid-template-rows 1s cubic-bezier(.4,0,.2,1), opacity .8s ease, transform 1s cubic-bezier(.4,0,.2,1), margin-bottom 1s cubic-bezier(.4,0,.2,1) !important; }
+    #scfmw > #scfm { min-height: 0; overflow: hidden; transition: padding 1s cubic-bezier(.4,0,.2,1), border-width 1s, border-color 1s !important; }
+    #scfmw.off > #scfm { padding-top: 0; padding-bottom: 0; border-top-width: 0; border-bottom-width: 0; border-color: transparent; }
+    #scfmw.off { grid-template-rows: 0fr; opacity: 0; transform: scale(.96); margin-bottom: -10px; pointer-events: none; }
+    body:not(.dk) #app > .title :is(h1, .bmark) { cursor: pointer; }
     #scfm { display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 10px; border-radius: 16px;
       border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.035); box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
       color: #f2f6f5; font-family: var(--ui, Inter, system-ui, sans-serif); }
@@ -304,10 +312,21 @@
   }
   // Right above Home's Discover / Favorites tabs, on phones only (PC has the side panel).
   function placeMob() {
-    if (!mob) return;
+    if (!mobW) return;
     const sh = document.getElementById('strhome');
-    if (!sh || !sh.parentElement || document.body.classList.contains('dk')) { if (mob.isConnected) mob.remove(); return; }
-    if (sh.previousElementSibling !== mob) sh.before(mob);
+    if (!sh || !sh.parentElement || document.body.classList.contains('dk')) { if (mobW.isConnected) mobW.remove(); return; }
+    if (sh.previousElementSibling !== mobW) sh.before(mobW);
+  }
+  // Tapping the Stream Cards logo hides it (it folds away over a second) and shows it again, like
+  // the logo shrinks the menu on PC. Remembered on this device (localStorage "scl_mobhide").
+  const MH_KEY = 'scl_mobhide';
+  let mobW = null, mobHide = false;
+  try { mobHide = localStorage.getItem(MH_KEY) === '1'; } catch (e) {}
+  function mobShow() {
+    if (!mobW) return;
+    mobW.classList.toggle('off', mobHide);
+    if (mobHide) mobW.setAttribute('aria-hidden', 'true'); else mobW.removeAttribute('aria-hidden');
+    mobW.inert = mobHide;
   }
 
   // ---------- pinning a card in a shop ----------
@@ -551,6 +570,14 @@
     const tile = t.closest('.pg[data-k]');
     if (tile) { picked = tile.dataset.k; setTimeout(pinMark, 0); setTimeout(pinMark, 450); }
     else if (t.closest('.shi')) { picked = ''; setTimeout(pinMark, 0); }
+    // phones, on Home: the logo hides or shows favorites and pinned cards
+    if (mobW && mobW.isConnected && !document.body.classList.contains('dk') && t.closest('#app > .title :is(h1, .bmark)')) {
+      e.preventDefault(); e.stopPropagation();
+      mobHide = !mobHide;
+      try { mobHide ? localStorage.setItem(MH_KEY, '1') : localStorage.removeItem(MH_KEY); } catch (x) {}
+      mobShow();
+      return;
+    }
     const tog = t.closest('.ch-foot .scsq-tog');
     if (tog) { e.preventDefault(); e.stopPropagation(); sqSet(!sqOn); sqMark(); paintSquash(); return; }
     const sq = t.closest('#scff [data-scsq], #scfm [data-scsq]');
@@ -598,6 +625,10 @@
     mob = document.createElement('section');
     mob.id = 'scfm';
     mob.setAttribute('aria-label', 'Favorites and pinned cards');
+    mobW = document.createElement('div');
+    mobW.id = 'scfmw';
+    mobW.append(mob);
+    mobShow();
     paintSquash();
     document.body.append(panel);
     paint();
@@ -635,6 +666,7 @@
     // Changed in another tab.
     addEventListener('storage', (e) => {
       if (e.key === SQ_KEY) { sqOn = e.newValue === '1'; sqMark(); paintSquash(); return; }
+      if (e.key === MH_KEY) { mobHide = e.newValue === '1'; mobShow(); return; }
       if (e.key === PKEY) {
         try { pins = JSON.parse(e.newValue || '[]') || []; } catch (x) { pins = []; }
         paintPins(); pinMark();
