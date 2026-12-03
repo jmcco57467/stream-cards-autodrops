@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Stream Cards Autodrops",
-  "version": "1.2.51",
+  "version": "1.2.52",
   "description": "Send !loot to a list of Twitch creators with one button, with a countdown to the next drop. Adds Hide, sorting, shops per row and drag-to-arrange on Drops, a Back to top button, red dots for live creators, text size and your own background.",
   "permissions": ["storage", "alarms", "tabs", "scripting"],
   "host_permissions": ["https://app.pggst.com/*", "https://www.twitch.tv/*", "https://m.twitch.tv/*"],

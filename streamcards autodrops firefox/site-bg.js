@@ -63,6 +63,8 @@
       html { min-height: 100%; background: ${shade}${layer} !important; background-color: #05080a !important; }
       html body, html body.dk { background: transparent !important; }
       #sky { display: none !important; }
+      /* the site's newer (December) look paints its own sky on two full-screen layers behind the page */
+      html.neon body::before, html.neon body::after { display: none !important; }
     `;
     if (!bgStyle.isConnected) document.documentElement.append(bgStyle);
   }
