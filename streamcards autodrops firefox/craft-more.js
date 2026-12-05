@@ -7,6 +7,7 @@
 //   its corner, and the hold button right under the item − / + row), the cards you can pick from in
 //   a grid on the right, and your items in more, smaller tiles that flow around the panel.
 // - A collection button by "Swipe to see them all" shows the cards of one collection only.
+// - Cards from boosters can't be crafted, so they're left out of the cards to pick from.
 // Runs in the page (MAIN world) to see the site's catalog (window.SCL) and send the crafts
 // through the site's own connection (window.SCAPI).
 (() => {
@@ -159,10 +160,28 @@
     const name = String(co.name || f.sr.name || 'Other').trim() || 'Other';
     return { key: String(co.id != null ? 'i' + co.id : 'n' + name.toLowerCase()), name };
   }
+  // Cards from boosters (series sold as packs) can't be crafted: hide them everywhere the site
+  // offers cards to craft (the strip, the "Change" sheet, an item's "Potential fuses").
+  const isPack = (k) => { const f = card(k); return !!(f && f.sr.pack); };
+  let packMoved = '';
+  function noPacks() {
+    document.querySelectorAll('#bcraft .bopt[data-k], .pkt[data-k], .dmk[data-tk]').forEach((el) => {
+      const hide = isPack(el.dataset.k || el.dataset.tk);
+      if (el.classList.contains('scq-pk') !== hide) el.classList.toggle('scq-pk', hide);
+    });
+    // If the site picked a booster card to craft, switch to the first card that can be crafted.
+    const k = curKey();
+    if (k && isPack(k) && packMoved !== k) {
+      const ok = document.querySelector('#blab.crafting #bcraft .bopts > .bopt:not(.scq-pk):not(.scq-hid)')
+        || document.querySelector('#blab.crafting #bcraft .bopts > .bopt:not(.scq-pk)');
+      if (ok) { packMoved = k; ok.click(); }
+    }
+  }
   function cats() {
+    noPacks();
     const bc = document.querySelector('#blab.crafting #bcraft');
     const sh = bc && bc.querySelector('.bsh');
-    const opts = bc ? [...bc.querySelectorAll('.bopts > .bopt')] : [];
+    const opts = bc ? [...bc.querySelectorAll('.bopts > .bopt')].filter((o) => !o.classList.contains('scq-pk')) : [];
     if (!sh || !opts.length) { closeMenu(); return; }
     const gs = new Map(), of = new Map();
     for (const o of opts) {
@@ -329,7 +348,7 @@
       border-bottom: 2px solid currentColor; transform: rotate(45deg); opacity: .8; }
     #bcraft .bsh .scq-cat:hover { border-color: rgba(160,190,255,.6); background: rgba(255,255,255,.1); }
     #bcraft .bsh .scq-cat.on { border-color: #ff7bd0; background: rgba(255,79,216,.16); }
-    #bcraft .bopt.scq-hid { display: none !important; }
+    #bcraft .bopt.scq-hid, .scq-pk { display: none !important; }
     #scq-catm { position: fixed; z-index: 9700; min-width: 210px; max-width: min(320px, 92vw); padding: 6px; box-sizing: border-box;
       border-radius: 14px; background: rgba(10,14,32,.98); border: 1px solid rgba(130,170,255,.3); box-shadow: 0 12px 34px rgba(0,0,0,.55);
       overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 2px; scrollbar-width: thin; }
