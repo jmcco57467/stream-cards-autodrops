@@ -6,6 +6,7 @@
 // - On PC the Craft tab gets a wide layout: the card you're making on the left (a small FILL ALL in
 //   its corner, and the hold button right under the item − / + row), the cards you can pick from in
 //   a grid on the right, and your items in more, smaller tiles that flow around the panel.
+// - A collection button by "Swipe to see them all" shows the cards of one collection only.
 // Runs in the page (MAIN world) to see the site's catalog (window.SCL) and send the crafts
 // through the site's own connection (window.SCAPI).
 (() => {
@@ -145,6 +146,112 @@
     lab.style.setProperty('--scp', Math.floor(p) + 'px');
   }
 
+  // ---------- the cards to pick from: show one collection only ----------
+  // A button by "Swipe to see them all" lists the collections (series) among the cards and how
+  // many of each; picking one hides the others. Only shown when there is more than one.
+  let catPick = '';           // the chosen collection, '' = all
+  let groups = new Map();     // key -> { name, n }
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  function grpOf(k) {
+    const f = card(k);
+    if (!f) return null;
+    const co = f.sr.col || {};
+    const name = String(co.name || f.sr.name || 'Other').trim() || 'Other';
+    return { key: String(co.id != null ? 'i' + co.id : 'n' + name.toLowerCase()), name };
+  }
+  function cats() {
+    const bc = document.querySelector('#blab.crafting #bcraft');
+    const sh = bc && bc.querySelector('.bsh');
+    const opts = bc ? [...bc.querySelectorAll('.bopts > .bopt')] : [];
+    if (!sh || !opts.length) { closeMenu(); return; }
+    const gs = new Map(), of = new Map();
+    for (const o of opts) {
+      const g = grpOf(o.dataset.k);
+      of.set(o, g);
+      if (!g) continue;
+      const e = gs.get(g.key) || { name: g.name, n: 0 };
+      e.n++;
+      gs.set(g.key, e);
+    }
+    groups = gs;
+    if (catPick && !gs.has(catPick)) catPick = '';
+    let btn = sh.querySelector(':scope > .scq-cat');
+    if (gs.size < 2) {
+      if (btn) btn.remove();
+      catPick = '';
+    } else {
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'scq-cat';
+        btn.setAttribute('aria-haspopup', 'listbox');
+        btn.title = 'Show one collection only';
+        btn.innerHTML = '<span></span>';
+        sh.append(btn);
+      }
+      const label = catPick ? gs.get(catPick).name : 'All collections';
+      const sp = btn.firstElementChild;
+      if (sp.textContent !== label) sp.textContent = label;
+      btn.classList.toggle('on', !!catPick);
+    }
+    for (const o of opts) {
+      const g = of.get(o);
+      const hide = !!catPick && (!g || g.key !== catPick);
+      if (o.classList.contains('scq-hid') !== hide) o.classList.toggle('scq-hid', hide);
+    }
+  }
+  function closeMenu() {
+    const m = document.getElementById('scq-catm');
+    if (m) m.remove();
+    const b = document.querySelector('#bcraft .scq-cat');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu(btn) {
+    closeMenu();
+    let total = 0;
+    groups.forEach((g) => { total += g.n; });
+    const rows = [['', 'All collections', total]];
+    [...groups].sort((a, b) => a[1].name.localeCompare(b[1].name)).forEach(([k, g]) => rows.push([k, g.name, g.n]));
+    const m = document.createElement('div');
+    m.id = 'scq-catm';
+    m.setAttribute('role', 'listbox');
+    m.innerHTML = rows.map(([k, name, n]) => `<button type="button" role="option" aria-selected="${k === catPick}"` +
+      ` data-cat="${esc(k)}"${k === catPick ? ' class="on"' : ''}><span>${esc(name)}</span><em>${n}</em></button>`).join('');
+    document.body.append(m);
+    const r = btn.getBoundingClientRect();
+    const below = innerHeight - r.bottom - 12, above = r.top - 12;
+    if (below >= 180 || below >= above) { m.style.top = (r.bottom + 6) + 'px'; m.style.maxHeight = Math.max(120, below) + 'px'; }
+    else { m.style.bottom = (innerHeight - r.top + 6) + 'px'; m.style.maxHeight = Math.max(120, above) + 'px'; }
+    m.style.right = Math.max(8, innerWidth - r.right) + 'px';
+    btn.setAttribute('aria-expanded', 'true');
+    const on = m.querySelector('.on');
+    if (on) on.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const pick = t.closest('#scq-catm [data-cat]');
+    if (pick) {
+      e.preventDefault(); e.stopPropagation();
+      catPick = pick.dataset.cat || '';
+      closeMenu();
+      cats();
+      const strip = document.querySelector('#blab.crafting #bcraft .bopts');
+      if (strip) { strip.scrollTop = 0; strip.scrollLeft = 0; }
+      return;
+    }
+    const btn = t.closest('#bcraft .scq-cat');
+    if (btn) {
+      e.preventDefault(); e.stopPropagation();
+      if (document.getElementById('scq-catm')) closeMenu(); else openMenu(btn);
+      return;
+    }
+    if (!t.closest('#scq-catm')) closeMenu();
+  }, true);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('scq-catm')) closeMenu(); }, true);
+  addEventListener('resize', closeMenu);
+  addEventListener('scroll', (e) => { if (!(e.target && e.target.closest && e.target.closest('#scq-catm'))) closeMenu(); }, true);
+
   // ---------- crafting several ----------
   function toast(msg) {
     let t = document.getElementById('scq-toast');
@@ -213,6 +320,25 @@
       opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
     #scq-toast.on { opacity: 1; transform: translate(-50%, 0); }
 
+    /* the collection button, by "Swipe to see them all", and its list */
+    #bcraft .bsh .scq-cat { margin-left: auto; flex: none; align-self: center; display: inline-flex; align-items: center; gap: 7px;
+      height: 30px; max-width: 46%; padding: 0 11px 0 12px; border-radius: 999px; border: 1px solid rgba(130,170,255,.3);
+      background: rgba(255,255,255,.06); color: #fff; font: 700 12px/1 var(--ui, system-ui); cursor: pointer; white-space: nowrap; }
+    #bcraft .bsh .scq-cat span { overflow: hidden; text-overflow: ellipsis; }
+    #bcraft .bsh .scq-cat::after { content: ""; flex: none; width: 6px; height: 6px; margin-top: -3px; border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor; transform: rotate(45deg); opacity: .8; }
+    #bcraft .bsh .scq-cat:hover { border-color: rgba(160,190,255,.6); background: rgba(255,255,255,.1); }
+    #bcraft .bsh .scq-cat.on { border-color: #ff7bd0; background: rgba(255,79,216,.16); }
+    #bcraft .bopt.scq-hid { display: none !important; }
+    #scq-catm { position: fixed; z-index: 9700; min-width: 210px; max-width: min(320px, 92vw); padding: 6px; box-sizing: border-box;
+      border-radius: 14px; background: rgba(10,14,32,.98); border: 1px solid rgba(130,170,255,.3); box-shadow: 0 12px 34px rgba(0,0,0,.55);
+      overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 2px; scrollbar-width: thin; }
+    #scq-catm button { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 9px 10px; border: 0;
+      border-radius: 10px; background: none; color: #dfe8ff; font: 600 13px/1.25 var(--ui, system-ui); text-align: left; cursor: pointer; }
+    #scq-catm button:hover, #scq-catm button:focus-visible { background: rgba(255,255,255,.08); outline: none; }
+    #scq-catm button.on { background: rgba(255,79,216,.18); color: #fff; }
+    #scq-catm em { flex: none; font-style: normal; font-size: 12px; color: #9fb0d8; font-variant-numeric: tabular-nums; }
+
     /* PC: two columns (the card you're making with its hold button | the cards to pick from), items below */
     /* The craft panel floats on the left and your items flow around it: the tiles beside it stay up
        top, the ones that would sit under it start below it. Tile and panel widths come from sizes(),
@@ -266,7 +392,7 @@
   function start() {
     document.head.append(css);
     let q = 0;
-    const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; paint(); }); };
+    const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; paint(); cats(); }); };
     new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
     let tries = 0;
     const t = setInterval(() => { if (hook() || ++tries > 120) clearInterval(t); }, 500);
