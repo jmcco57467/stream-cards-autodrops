@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Stream Cards Autodrops",
-  "version": "1.2.54",
+  "version": "1.2.55",
   "description": "Keep a list of Twitch creators and send !loot to all of them with one button, with a countdown until the next drop is ready.",
   "permissions": ["storage", "alarms", "tabs", "scripting"],
   "host_permissions": ["https://app.pggst.com/*", "https://www.twitch.tv/*"],
@@ -39,7 +39,7 @@
     },
     {
       "matches": ["https://app.pggst.com/*"],
-      "js": ["booster-back.js", "series-sort.js", "binder-sort.js", "wallet-binders.js", "fewer-fx.js", "fav-friends.js", "gift-card.js", "studio-test.js", "smooth-social.js", "hybrid-price.js"],
+      "js": ["booster-back.js", "series-sort.js", "binder-sort.js", "wallet-binders.js", "fewer-fx.js", "fav-friends.js", "gift-card.js", "studio-test.js", "smooth-social.js", "hybrid-price.js", "craft-more.js"],
       "world": "MAIN"
     },
     {
