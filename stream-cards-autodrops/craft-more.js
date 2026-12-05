@@ -5,7 +5,7 @@
 //   stopping early if one fails; your items are only used for the ones that were made.
 // - On PC the Craft tab gets a wide layout: the card you're making on the left (a small FILL ALL in
 //   its corner, and the hold button right under the item − / + row), the cards you can pick from in
-//   a grid on the right, and your items in more, smaller tiles below.
+//   a grid on the right, and your items in more, smaller tiles that flow around the panel.
 // Runs in the page (MAIN world) to see the site's catalog (window.SCL) and send the crafts
 // through the site's own connection (window.SCAPI).
 (() => {
@@ -71,6 +71,7 @@
       st ? st.before(box) : side.append(box);
     }
     column();
+    sizes();
     if (k !== lastKey) { lastKey = k; amount = 1; }
     const lim = limits(k);
     const max = lim ? lim.max : 1;
@@ -120,6 +121,28 @@
     if (!col) { col = document.createElement('div'); col.id = 'scq-col'; }
     if (forge.parentElement === lab) forge.before(col); else if (col.parentElement !== lab) lab.append(col);
     col.append(forge, dock);
+  }
+
+  // PC widths: as many item tiles per row as fit (at least 120px each), and the panel as wide as
+  // the fewest tiles that give it 330px, so the tiles beside and under it line up.
+  let sizedLab = null, lastW = -1;
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => sizes()) : null;
+  function sizes() {
+    const lab = document.querySelector('#blab.crafting');
+    if (!lab) return;
+    if (ro && lab !== sizedLab) { if (sizedLab) ro.unobserve(sizedLab); ro.observe(lab); sizedLab = lab; lastW = -1; }
+    const cs = getComputedStyle(lab);
+    const W = lab.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    if (W < 200 || Math.abs(W - lastW) < 0.5) return;
+    lastW = W;
+    const g = 10;
+    const N = Math.max(5, Math.floor((W + g) / (120 + g)));
+    const t = (W - (N - 1) * g) / N;
+    let k = 1;
+    while (k < N - 2 && k * t + (k - 1) * g < 330) k++;
+    const p = k * t + (k - 1) * g;
+    lab.style.setProperty('--sct', (Math.floor(t * 100) / 100 - 0.01) + 'px');
+    lab.style.setProperty('--scp', Math.floor(p) + 'px');
   }
 
   // ---------- crafting several ----------
@@ -191,15 +214,14 @@
     #scq-toast.on { opacity: 1; transform: translate(-50%, 0); }
 
     /* PC: two columns (the card you're making with its hold button | the cards to pick from), items below */
+    /* The craft panel floats on the left and your items flow around it: the tiles beside it stay up
+       top, the ones that would sit under it start below it. Tile and panel widths come from sizes(),
+       so the panel is exactly some tiles wide and the tiles line up at any window size. */
     @media (min-width: 900px) {
-      body.dk #blab.crafting { display: grid; grid-template-columns: minmax(330px, 410px) minmax(0, 1fr); column-gap: 18px; row-gap: 0;
-        align-content: start;
-        grid-template-areas: "intro intro" "tabs tabs" "sec sec" "forge pick" "trh trh" "tray tray"; }
+      body.dk #blab.crafting { display: block; --scg: 10px; }
       body.dk #blab.crafting > * { margin-bottom: 12px; }
-      body.dk #blab.crafting > #fintro { grid-area: intro; }
-      body.dk #blab.crafting > #brec { grid-area: tabs; }
-      body.dk #blab.crafting > #bsec { grid-area: sec; }
-      body.dk #blab.crafting > #scq-col { grid-area: forge; align-self: start; display: flex; flex-direction: column; min-width: 0;
+      body.dk #blab.crafting > #scq-col { float: left; box-sizing: border-box; width: var(--scp, 400px); margin: 0 var(--scg) 12px 0;
+        display: flex; flex-direction: column; min-width: 0;
         border-radius: 20px; border: 1px solid rgba(130,170,255,.2); background: rgba(8,12,28,.6); overflow: hidden; }
       body.dk #blab.crafting #scq-col > #bforge { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px 18px 10px;
         border: 0; border-radius: 0; }
@@ -211,10 +233,10 @@
       body.dk #blab.crafting #bforge .fgside { position: static; }
       body.dk #blab.crafting #bforge .fgfill { position: absolute; left: 12px; top: 12px; z-index: 3; width: auto; height: 26px;
         padding: 0 11px; border-radius: 9px; font-size: 10.5px; letter-spacing: .07em; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
-      body.dk #blab.crafting > #bcraft { grid-area: pick; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+      body.dk #blab.crafting > #bcraft { float: right; box-sizing: border-box; width: calc(100% - var(--scp, 400px) - var(--scg));
+        display: flex; flex-direction: column; gap: 10px; min-width: 0;
         padding: 14px; border-radius: 20px; border: 1px solid rgba(130,170,255,.2); background: rgba(8,12,28,.45); }
-      body.dk #blab.crafting > #btrh { grid-area: trh; }
-      body.dk #blab.crafting > #btray { grid-area: tray; }
+      body.dk #blab.crafting > #btrh { clear: right; }
       /* the card you're making: big, centred, everything for it underneath */
       body.dk #blab.crafting #bforge .fgc { align-self: center; width: 190px; }
       body.dk #blab.crafting #bforge .fgside { width: 100%; }
@@ -230,7 +252,13 @@
       body.dk #blab.crafting #bcraft .bopt:hover { opacity: 1; transform: translateY(-2px); }
       body.dk #blab.crafting #bcraft .bopt.on { opacity: 1; }
       /* your items: more, smaller tiles */
-      body.dk #blab.crafting .btray { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)) !important; gap: 10px; }
+      /* (align-content: normal: the site's "start" would make the tray box itself sit beside the panel) */
+      body.dk #blab.crafting > #btray { display: block !important; overflow: visible !important; padding: 2px 0 16px !important;
+        align-content: normal !important; contain: none !important;
+        margin-right: calc(-1 * var(--scg)); }
+      body.dk #blab.crafting > #btray::after { content: ""; display: block; clear: both; }
+      body.dk #blab.crafting > #btray > .bt { display: inline-grid; vertical-align: top; box-sizing: border-box;
+        width: var(--sct, 124px) !important; margin: 0 var(--scg) var(--scg) 0; }
     }
   `;
 
