@@ -3,9 +3,9 @@
 //   never goes past what you can make: how many your items pay for, and how many of the card are
 //   left. Holding the button crafts them one after another (the site crafts one card per request),
 //   stopping early if one fails; your items are only used for the ones that were made.
-// - On PC the Craft tab gets a wide layout: the card you're making on the left, the cards you can
-//   pick from in a grid on the right, the hold button under both, and your items in more, smaller
-//   tiles below.
+// - On PC the Craft tab gets a wide layout: the card you're making on the left (a small FILL ALL in
+//   its corner, and the hold button right under the item − / + row), the cards you can pick from in
+//   a grid on the right, and your items in more, smaller tiles below.
 // Runs in the page (MAIN world) to see the site's catalog (window.SCL) and send the crafts
 // through the site's own connection (window.SCAPI).
 (() => {
@@ -66,8 +66,11 @@
         '<button type="button" class="scq-b" data-scq="1" aria-label="One more">+</button>' +
         '<button type="button" class="scq-max" data-scq="max">Max</button></div>' +
         '<small class="scq-t"></small>';
-      side.append(box);
+      // above the item − / + row, so on PC the craft button can sit right under that row
+      const st = side.querySelector(':scope > .fgst');
+      st ? st.before(box) : side.append(box);
     }
+    column();
     if (k !== lastKey) { lastKey = k; amount = 1; }
     const lim = limits(k);
     const max = lim ? lim.max : 1;
@@ -105,6 +108,19 @@
     amount = v === 'max' ? Math.max(1, max) : Math.max(1, Math.min(Math.max(1, max), amount + +v));
     paint();
   }, true);
+
+  // The craft panel and the hold button go in one column, so on PC the button sits inside the
+  // panel where FILL ALL was. (On phones the column doesn't change anything: display: contents.)
+  function column() {
+    const lab = document.querySelector('#blab.crafting');
+    const forge = lab && lab.querySelector('#bforge'), dock = lab && lab.querySelector('#bdock');
+    if (!forge || !dock) return;
+    let col = document.getElementById('scq-col');
+    if (col && col.parentElement === lab && forge.parentElement === col && dock.parentElement === col) return;
+    if (!col) { col = document.createElement('div'); col.id = 'scq-col'; }
+    if (forge.parentElement === lab) forge.before(col); else if (col.parentElement !== lab) lab.append(col);
+    col.append(forge, dock);
+  }
 
   // ---------- crafting several ----------
   function toast(msg) {
@@ -165,25 +181,38 @@
     #bforge .scq-n { min-width: 34px; text-align: center; font: 800 20px/1 var(--display, system-ui); color: #fff; font-variant-numeric: tabular-nums; }
     #bforge .scq.many .scq-n { color: #ffc83a; }
     #bforge .scq-t { grid-column: 1 / -1; font: 600 11.5px/1.3 var(--ui, system-ui); color: #9fb0d8; }
+    /* the panel and the hold button: one column (only laid out as one on PC) */
+    #scq-col { display: contents; }
+    #scq-col > #bforge { flex: none; }
     #scq-toast { position: fixed; left: 50%; bottom: 96px; z-index: 9600; transform: translate(-50%, 12px); max-width: min(92vw, 460px);
       padding: 11px 16px; border-radius: 14px; background: rgba(8,12,28,.96); border: 1px solid rgba(255,200,58,.55); color: #fff;
       font: 700 13.5px/1.35 var(--ui, system-ui); text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.5);
       opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
     #scq-toast.on { opacity: 1; transform: translate(-50%, 0); }
 
-    /* PC: two columns, the hold button under both, items below */
+    /* PC: two columns (the card you're making with its hold button | the cards to pick from), items below */
     @media (min-width: 900px) {
       body.dk #blab.crafting { display: grid; grid-template-columns: minmax(330px, 410px) minmax(0, 1fr); column-gap: 18px; row-gap: 0;
         align-content: start;
-        grid-template-areas: "intro intro" "tabs tabs" "sec sec" "forge pick" "dock dock" "trh trh" "tray tray"; }
+        grid-template-areas: "intro intro" "tabs tabs" "sec sec" "forge pick" "trh trh" "tray tray"; }
       body.dk #blab.crafting > * { margin-bottom: 12px; }
       body.dk #blab.crafting > #fintro { grid-area: intro; }
       body.dk #blab.crafting > #brec { grid-area: tabs; }
       body.dk #blab.crafting > #bsec { grid-area: sec; }
-      body.dk #blab.crafting > #bforge { grid-area: forge; flex-direction: column; align-items: stretch; gap: 14px; padding: 18px; }
+      body.dk #blab.crafting > #scq-col { grid-area: forge; align-self: start; display: flex; flex-direction: column; min-width: 0;
+        border-radius: 20px; border: 1px solid rgba(130,170,255,.2); background: rgba(8,12,28,.6); overflow: hidden; }
+      body.dk #blab.crafting #scq-col > #bforge { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px 18px 10px;
+        border: 0; border-radius: 0; }
+      /* the hold button: inside the panel, right under the item − / + row (where FILL ALL was) */
+      body.dk #blab.crafting #scq-col > #bdock { position: static; order: 0; margin: 0; padding: 0 18px 18px; background: none; }
+      body.dk #blab.crafting #scq-col #bhold { width: 100%; max-width: none; margin: 0; }
+      body.dk #blab.crafting #scq-col #bdock .bhint { font-size: 12.5px; margin-bottom: 8px; }
+      /* FILL ALL: small, in the panel's top-left corner */
+      body.dk #blab.crafting #bforge .fgside { position: static; }
+      body.dk #blab.crafting #bforge .fgfill { position: absolute; left: 12px; top: 12px; z-index: 3; width: auto; height: 26px;
+        padding: 0 11px; border-radius: 9px; font-size: 10.5px; letter-spacing: .07em; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
       body.dk #blab.crafting > #bcraft { grid-area: pick; display: flex; flex-direction: column; gap: 10px; min-width: 0;
         padding: 14px; border-radius: 20px; border: 1px solid rgba(130,170,255,.2); background: rgba(8,12,28,.45); }
-      body.dk #blab.crafting > #bdock { grid-area: dock; }
       body.dk #blab.crafting > #btrh { grid-area: trh; }
       body.dk #blab.crafting > #btray { grid-area: tray; }
       /* the card you're making: big, centred, everything for it underneath */
@@ -200,9 +229,6 @@
       body.dk #blab.crafting #bcraft .bopt { flex: none; width: auto; opacity: .82; transition: opacity .15s, transform .15s; }
       body.dk #blab.crafting #bcraft .bopt:hover { opacity: 1; transform: translateY(-2px); }
       body.dk #blab.crafting #bcraft .bopt.on { opacity: 1; }
-      /* the hold button: under both, not stretched across the whole page */
-      body.dk #blab.crafting #bdock { padding-top: 18px; }
-      body.dk #blab.crafting #bhold { max-width: 560px; margin: 0 auto; }
       /* your items: more, smaller tiles */
       body.dk #blab.crafting .btray { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)) !important; gap: 10px; }
     }

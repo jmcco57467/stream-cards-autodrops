@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Stream Cards Autodrops",
-  "version": "1.2.55",
+  "version": "1.2.56",
   "description": "Detects the Twitch creator on a Stream Cards shop page and posts !loot in their chat every 10 minutes while enabled.",
   "permissions": ["storage", "alarms", "tabs", "power", "scripting"],
   "host_permissions": ["https://app.pggst.com/*", "https://www.twitch.tv/*"],

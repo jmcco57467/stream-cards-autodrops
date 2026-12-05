@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Stream Cards Autodrops",
-  "version": "1.2.55",
+  "version": "1.2.56",
   "description": "Keep a list of Twitch creators and send !loot to all of them with one button, with a countdown until the next drop is ready.",
   "permissions": ["storage", "alarms", "tabs", "scripting"],
   "host_permissions": ["https://app.pggst.com/*", "https://www.twitch.tv/*"],
