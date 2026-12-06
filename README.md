@@ -2,19 +2,23 @@
 
 # ⬇️ Download
 
-## [Click to download on Chromium browsers](https://github.com/jmcco57467/stream-cards-autodrops/releases/latest/download/stream-cards-autodrops-chrome.zip)
+## [Click to download on Chromium browsers](https://chromewebstore.google.com/detail/stream-cards-autodrops/jpjacnogbjiemhncgkklodebfbpannab)
 
-## [Click to download on Firefox](https://github.com/jmcco57467/stream-cards-autodrops/releases/latest/download/stream-cards-autodrops-firefox.xpi)
+## [Click to download on Firefox](https://addons.mozilla.org/en-US/firefox/addon/stream-cards-autodrops/)
 
-Chromium browsers: Chrome, Edge, Brave, Opera and Opera GX. These always download the newest version;
-older versions are in [Releases](../../releases).
+Chromium browsers: Chrome, Edge, Brave, Opera and Opera GX.
 
-**How to install:**
+<details>
+<summary>Install it by hand instead (files from Releases)</summary>
+
+Every version's files are also in [Releases](../../releases):
 
 - **Firefox:** the `.xpi` file. Firefox only installs signed add-ons; the Firefox folder's
   [README](streamcards%20autodrops%20firefox/README.md) explains how.
 - **Chrome, Edge, Brave, Opera:** unzip the `.zip`, open your browser's extensions page, turn on
   **Developer mode**, click **Load unpacked** and pick the unzipped folder.
+
+</details>
 
 ---
 
