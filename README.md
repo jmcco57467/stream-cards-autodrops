@@ -2,11 +2,12 @@
 
 # ⬇️ Download
 
-## [Firefox](https://github.com/jmcco57467/stream-cards-autodrops/releases/latest/download/stream-cards-autodrops-firefox.xpi)
+## [Click to download on Chromium browsers](https://github.com/jmcco57467/stream-cards-autodrops/releases/latest/download/stream-cards-autodrops-chrome.zip)
 
-## [Chrome · Edge · Brave · Opera](https://github.com/jmcco57467/stream-cards-autodrops/releases/latest/download/stream-cards-autodrops-chrome.zip)
+## [Click to download on Firefox](https://github.com/jmcco57467/stream-cards-autodrops/releases/latest/download/stream-cards-autodrops-firefox.xpi)
 
-These links always download the newest version. Older versions are in [Releases](../../releases).
+Chromium browsers: Chrome, Edge, Brave, Opera and Opera GX. These always download the newest version;
+older versions are in [Releases](../../releases).
 
 **How to install:**
 
