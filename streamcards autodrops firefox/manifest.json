@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Stream Cards Autodrops",
-  "version": "1.2.59",
+  "version": "1.2.60",
   "description": "Send !loot to a list of Twitch creators with one button, with a countdown to the next drop. Adds Hide, sorting, shops per row and drag-to-arrange on Drops, a Back to top button, red dots for live creators, text size and your own background.",
   "permissions": ["storage", "alarms", "tabs", "scripting"],
   "host_permissions": ["https://app.pggst.com/*", "https://www.twitch.tv/*", "https://m.twitch.tv/*"],
@@ -44,7 +44,7 @@
     },
     {
       "matches": ["https://app.pggst.com/*"],
-      "js": ["detect-creator.js", "live-status.js", "booster-view.js", "viewer-plus.js", "drops-scroll.js", "craft-pc.js", "live-dots.js", "close-tips.js", "live-only.js", "binder.js", "menu-mini.js", "perf-mode.js", "pack-chase.js"],
+      "js": ["detect-creator.js", "live-status.js", "booster-view.js", "viewer-plus.js", "drops-scroll.js", "craft-pc.js", "live-dots.js", "close-tips.js", "live-only.js", "binder.js", "menu-mini.js", "perf-mode.js", "pack-chase.js", "bg-scroll.js"],
       "css": ["mobile-sides.css", "binder.css", "pack-chase.css", "card-sheet.css", "social-light.css"]
     },
     {
