@@ -1,16 +1,24 @@
 # Stream Cards Autodrops
 
-A browser extension for [Stream Cards](https://app.pggst.com). It helps you collect drops on Twitch and makes the
-site easier and smoother to use. All of its source code is here, so anyone can check exactly what it does.
+# ⬇️ Download
 
-## Download
+## [Firefox](https://github.com/jmcco57467/stream-cards-autodrops/releases/latest/download/stream-cards-autodrops-firefox.xpi)
 
-Get the newest version from **[Releases](../../releases/latest)**:
+## [Chrome · Edge · Brave · Opera](https://github.com/jmcco57467/stream-cards-autodrops/releases/latest/download/stream-cards-autodrops-chrome.zip)
+
+These links always download the newest version. Older versions are in [Releases](../../releases).
+
+**How to install:**
 
 - **Firefox:** the `.xpi` file. Firefox only installs signed add-ons; the Firefox folder's
   [README](streamcards%20autodrops%20firefox/README.md) explains how.
 - **Chrome, Edge, Brave, Opera:** unzip the `.zip`, open your browser's extensions page, turn on
   **Developer mode**, click **Load unpacked** and pick the unzipped folder.
+
+---
+
+A browser extension for [Stream Cards](https://app.pggst.com). It helps you collect drops on Twitch and makes the
+site easier and smoother to use. All of its source code is here, so anyone can check exactly what it does.
 
 ## What's in this repository
 

@@ -80,12 +80,13 @@ def publish(v, xpi, zip_out):
         run(['git', 'commit', '-m', 'Version %s' % v])
     run(['git', 'push', '-u', 'origin', 'HEAD'])
     tag = 'v' + v
-    # GitHub release files are named without spaces, so they are easy to tell apart
+    # GitHub release files keep the same names in every release, so the README's download links
+    # (releases/latest/download/<name>) always give the newest version
     tmp = os.path.join(P, '.release')
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
-    a = os.path.join(tmp, 'stream-cards-autodrops-%s-firefox.xpi' % v)
-    b = os.path.join(tmp, 'stream-cards-autodrops-%s-chrome.zip' % v)
+    a = os.path.join(tmp, 'stream-cards-autodrops-firefox.xpi')
+    b = os.path.join(tmp, 'stream-cards-autodrops-chrome.zip')
     shutil.copyfile(xpi, a)
     shutil.copyfile(zip_out, b)
     try:
