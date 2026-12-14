@@ -43,6 +43,8 @@ site easier and smoother to use. All of its source code is here, so anyone can c
   a magnifier, live dots for creators who are streaming, both prices on hybrid cards, and more.
 - **Smoother scrolling:** several fixes for lag on the site, mostly on PC and in Firefox.
 - **For streamers:** Spin the Wheel and prize card overlays for OBS or Streamlabs.
+- **!sc in your own chat** (off until you turn it on): when someone types `!sc` in your own Twitch chat, it
+  replies with the Stream Cards link, at most once every 30 seconds. It never answers in other creators' chats.
 
 ## Privacy: everything it connects to
 
