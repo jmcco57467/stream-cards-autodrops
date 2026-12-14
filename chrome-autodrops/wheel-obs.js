@@ -2,7 +2,7 @@
 // overlay file the user saves from the popup (wheel-popup.js builds it from obs-wheel.html and
 // obs-wheel.js), so the stream shows only the wheel, with a see-through background.
 // Off until the user saves an overlay file (or turns it on in the popup).
-// Runs inside the wheel's page (app.pggst.com/wheel/..., the frame Stream Cards opens).
+// Runs inside the wheel's page (app.pggst.com/wheel/... or streamcards.net/wheel/..., the frame Stream Cards opens).
 // How: the wheel is drawn on one canvas (#wheel). Each frame it is copied onto a canvas twice as
 // wide: the picture on the left and its see-through-ness (as grey) on the right, because video
 // has no see-through part; the OBS page puts the two back together. That video goes straight

@@ -29,11 +29,11 @@ chrome.runtime.onConnect.addListener((port) => {
 chrome.runtime.onInstalled.addListener(async () => {
   if (!chrome.scripting) return;
   let tabs = [];
-  try { tabs = await chrome.tabs.query({ url: 'https://app.pggst.com/*' }); } catch (e) { return; }
+  try { tabs = await chrome.tabs.query({ url: ['https://app.pggst.com/*', 'https://*.streamcards.net/*'] }); } catch (e) { return; }
   for (const tab of tabs) {
     try {
       const found = await chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: () => location.href });
-      const frameIds = found.filter((r) => /^https:\/\/app\.pggst\.com\/wheel\//.test(r.result || '')).map((r) => r.frameId);
+      const frameIds = found.filter((r) => /^https:\/\/(app\.pggst\.com|([\w-]+\.)?streamcards\.net)\/wheel\//.test(r.result || '')).map((r) => r.frameId);
       if (frameIds.length) await chrome.scripting.executeScript({ target: { tabId: tab.id, frameIds }, files: ['wheel-obs.js'] });
     } catch (e) {}
   }

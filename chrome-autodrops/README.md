@@ -17,7 +17,7 @@ You must be **logged into Twitch in the same browser**. Messages are sent as you
 
 ## Use
 
-1. Open a creator's card shop on Stream Cards (app.pggst.com) and click the extension. Their Twitch
+1. Open a creator's card shop on Stream Cards (streamcards.net or app.pggst.com) and click the extension. Their Twitch
    name is filled in for you, so press **Add**. You can also type any Twitch username.
 2. Each creator you add gets a small pinned Twitch chat tab. Leave those tabs open.
 3. Press **Send !loot to all**. `!loot` goes out in every creator's chat at once.

@@ -22,7 +22,7 @@ Every version's files are also in [Releases](../../releases):
 
 ---
 
-A browser extension for [Stream Cards](https://app.pggst.com). It helps you collect drops on Twitch and makes the
+A browser extension for [Stream Cards](https://streamcards.net) (streamcards.net, also still at app.pggst.com). It helps you collect drops on Twitch and makes the
 site easier and smoother to use. All of its source code is here, so anyone can check exactly what it does.
 
 ## What's in this repository
@@ -51,7 +51,7 @@ your browser's own extension storage. These are the only places it connects to, 
 
 | Where | Why |
 |---|---|
-| `app.pggst.com` | The Stream Cards site itself, the pages it changes. |
+| `streamcards.net`, `app.pggst.com` | The Stream Cards site itself (both of its addresses), the pages it changes. |
 | `www.twitch.tv` | The pinned Twitch chat tab where your drop command is posted, as you. |
 | `anhzpgjpeqzpsrowkbui.supabase.co` | Stream Cards' own public server: the public card list and who is live, the same data the site shows everyone. It uses the site's public key, read from the site. |
 | `0.peerjs.com` | Only for the OBS overlays, if you turn them on: helps your overlay find your Stream Cards tab on the same PC. The wheel picture itself goes directly between them. |
@@ -65,7 +65,7 @@ your browser's own extension storage. These are the only places it connects to, 
 - **tabs:** open and find the pinned Twitch chat tab.
 - **scripting:** add the overlay helper to the Spin the Wheel page.
 - **power** (Opera version only): keep the PC from going to sleep while autodrops are running.
-- **Site access:** only `app.pggst.com` and `www.twitch.tv`.
+- **Site access:** only `streamcards.net`, `app.pggst.com` and `www.twitch.tv`.
 
 ## Please note
 

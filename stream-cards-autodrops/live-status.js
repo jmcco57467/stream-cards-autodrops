@@ -7,7 +7,9 @@
 // for the ones that are live.
 var SCLive = SCLive || (() => {
   const STORE = (typeof browser !== 'undefined' ? browser : chrome).storage.local;
-  const SITE = 'https://app.pggst.com';
+  // The site is at streamcards.net and app.pggst.com. On the site, read from the one that's open.
+  const SITES = ['https://streamcards.net', 'https://app.pggst.com'];
+  const ON_SITE = /(^|\.)streamcards\.net$|^app\.pggst\.com$/.test(location.hostname);
   const SB = 'https://anhzpgjpeqzpsrowkbui.supabase.co';
   const IDS_MS = 6 * 3600e3;   // how long the name -> ID list is kept
   const RETRY_MS = 30 * 60e3;  // a name that wasn't found: look again after this long
@@ -17,10 +19,14 @@ var SCLive = SCLive || (() => {
 
   // The site's public key, read from the site itself so it keeps working if it changes.
   async function siteKey() {
-    const text = await (await fetch(`${SITE}/live.js`, { cache: 'no-cache' })).text();
-    const m = text.match(/KEY\s*=\s*'([^']+)'/);
-    if (!m) throw new Error('no key');
-    return m[1];
+    for (const site of ON_SITE ? [location.origin] : SITES) {
+      try {
+        const text = await (await fetch(`${site}/live.js`, { cache: 'no-cache' })).text();
+        const m = text.match(/KEY\s*=\s*'([^']+)'/);
+        if (m) return m[1];
+      } catch (e) { /* try the other address */ }
+    }
+    throw new Error('no key');
   }
 
   // The site's public list of every series (creator, dates, cards sold and left). Kept for

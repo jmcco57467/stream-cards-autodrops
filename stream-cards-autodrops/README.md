@@ -1,6 +1,6 @@
 # Stream Cards Autodrops
 
-On a creator's card shop on Stream Cards (app.pggst.com), this extension detects the creator's Twitch
+On a creator's card shop on Stream Cards (streamcards.net or app.pggst.com), this extension detects the creator's Twitch
 name. One click then posts `!loot` in their Twitch chat every 10 minutes until you click again.
 
 ## Install (Chrome / Edge / Brave)

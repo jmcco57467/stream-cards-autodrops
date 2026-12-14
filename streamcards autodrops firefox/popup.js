@@ -227,7 +227,7 @@ setInterval(checkLive, 60000);
 (async () => {
   // On Android this popup opens as its own tab, so look for the Stream Cards tab
   // used most recently instead of the active one.
-  const [tab] = (await browser.tabs.query({ url: 'https://app.pggst.com/*' }))
+  const [tab] = (await browser.tabs.query({ url: ['https://app.pggst.com/*', 'https://*.streamcards.net/*'] }))
     .sort((a, b) => (b.lastAccessed || 0) - (a.lastAccessed || 0));
   let detected = null;
   if (tab) try { detected = (await browser.tabs.sendMessage(tab.id, { action: 'getCreator' }))?.name; } catch {}
